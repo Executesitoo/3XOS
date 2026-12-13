@@ -3,7 +3,10 @@
 ## Repositorio
 
 - Código: https://github.com/Executesitoo/3XOS
+- **Maqueta navegable** del escritorio: abre `maqueta/index.html` en el navegador
+  (funciona sin instalar nada: ventanas, Explor, Kate, Archivos, Tienda, Ajustes).
 - La **ISO** se publica en *Releases* (no cabe en el repositorio): ver `RELEASES.md`.
+- Estado: la ISO **aún no se ha construido ni probado**; la maqueta sí funciona.
 
 Sistema operativo basado en Arch Linux con el aspecto y el manejo de macOS
 (Golden Gate) y cristal con refracción real. Todo el arte —logo, iconos,
