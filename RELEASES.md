@@ -28,6 +28,21 @@ split -b 1900m 3xos.iso 3xos.iso.part-
 # y al descargarla:  cat 3xos.iso.part-* > 3xos.iso
 ```
 
+## Estado real (importante)
+
+La ISO **no se ha construido todavía**. El proyecto se ha desarrollado en Windows,
+sin Arch Linux, sin VirtualBox y sin un PC de pruebas, así que:
+
+- Los scripts (`build-iso.sh`, `cristal.sh`, `instalar-*.sh`, PKGBUILDs) están
+  revisados en sintaxis, pero **nunca se han ejecutado**.
+- El efecto de cristal, el tema, los plasmoids y el instalador **no se han probado**
+  en un Plasma real.
+- Lo que **sí** funciona y se ha probado: la maqueta del escritorio
+  (`maqueta/index.html`), con ventanas, Explor, Kate, Archivos, Konsole, Tienda,
+  Ajustes, Imágenes, Música, Correo, Calendario, Capturas y el lanzador de apps.
+
+Cuando la ISO exista, se publicará aquí como release `v1.0` con su suma SHA-256.
+
 ## Registro
 
 | Versión | Estado | Qué trae |
