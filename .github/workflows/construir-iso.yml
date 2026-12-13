@@ -25,6 +25,11 @@ on:
 permissions:
   contents: write
 
+# Los pasos usan bash, no sh: los scripts tienen ${X:-y} y [[ ]]
+defaults:
+  run:
+    shell: bash
+
 jobs:
   iso:
     name: mkarchiso (Arch Linux)
