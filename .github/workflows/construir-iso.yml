@@ -43,13 +43,20 @@ jobs:
             base-devel archiso git python python-pillow sudo zstd squashfs-tools \
             libisoburn dosfstools mtools pacman-contrib
           echo "::endgroup::"
-          mkarchiso -v 2>&1 | head -3 || true
+          command -v mkarchiso && mkarchiso --help 2>&1 | head -2 || true
 
       # ---------------------------------------------------------------- 2 ---
       - name: Traer el código
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+
+      - name: Dar permisos de ejecución a los scripts
+        run: |
+          # GitHub no guarda el permiso +x si el archivo se subió sin él:
+          # se pone aquí para que la construcción no dependa del modo en git.
+          chmod +x build-iso.sh scripts/*.sh
+          ls -l build-iso.sh scripts/ | head -12
 
       # ---------------------------------------------------------------- 3 ---
       - name: Comprobar los paquetes antes de construir
