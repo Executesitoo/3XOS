@@ -13,7 +13,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 OUT=""
-WORK="${3XOS_WORK:-/var/tmp/3xos-work}"
+WORK="/var/tmp/3xos-work"
+if [ -n "${3XOS_WORK-}" ]; then WORK="$3XOS_WORK"; fi
 PROFILE="$ROOT/perfil-iso"
 
 msg() { printf '\033[1;34m[3XOS]\033[0m %s\n' "$*"; }
@@ -25,7 +26,9 @@ command -v mkarchiso >/dev/null || die "Falta archiso. Instálalo con: pacman -S
 # Opciones de CI (GitHub Actions corre como root dentro de un contenedor):
 #   --sin-instalador   no compila Calamares (ISO de prueba, 1 GB menos)
 #   --salida DIR       dónde dejar la ISO (por defecto ./iso)
-SIN_INSTALADOR="${3XOS_SIN_INSTALADOR:-0}"
+COMPROBAR="0"
+SIN_INSTALADOR="0"
+if [ -n "${3XOS_SIN_INSTALADOR-}" ]; then SIN_INSTALADOR="$3XOS_SIN_INSTALADOR"; fi
 SALIDA="$ROOT/iso"
 OUT="$SALIDA"
 while [ $# -gt 0 ]; do
@@ -40,7 +43,7 @@ done
 
 # --- 0b. Comprobar que los paquetes existen (rápido y evita fallar al final) -
 #   sudo ./build-iso.sh --comprobar-paquetes
-if [[ "${COMPROBAR:-0}" == "1" ]]; then
+if [ "$COMPROBAR" = "1" ]; then
   faltan=0
   for p in $(sed -n "/^# --- Escritorio 3XOS ---/,/^PKGS$/p" "$0" \
              | grep -E '^[a-z0-9][a-z0-9._+-]*$'); do
@@ -63,10 +66,10 @@ cat > "$PROFILE/profiledef.sh" <<'PROFILEDEF'
 #!/usr/bin/env bash
 # shellcheck disable=SC2034
 iso_name="3xos"
-iso_label="3XOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
+iso_label="3XOS_$(date +%Y%m)"
 iso_publisher="3XOS <https://github.com/Executesitoo/3XOS>"
 iso_application="3XOS Live — Liquid Glass"
-iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)"
+iso_version="$(date +%Y.%m.%d)"
 install_dir="arch"
 buildmodes=('iso')
 bootmodes=('bios.syslinux'
