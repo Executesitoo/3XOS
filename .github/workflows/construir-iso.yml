@@ -71,9 +71,14 @@ jobs:
       # ---------------------------------------------------------------- 4 ---
       - name: Construir la ISO
         run: |
-          EXTRA=""
-          if [ "${{ inputs.sin_instalador }}" = "true" ]; then EXTRA="--sin-instalador"; fi
-          ./build-iso.sh $EXTRA --salida /tmp/iso 2>&1 | tee /tmp/build.log
+          # Diagnóstico del shell del contenedor
+          echo "bash: $BASH_VERSION"
+          echo "prueba de sustitución: ${HOME}"
+          bash -c 'set -euo pipefail; W="${3XOS_WORK:-/var/tmp/3xos-work}"; echo "sustitución OK: $W"'
+          # y ahora la construcción
+          ARGS="--salida /tmp/iso"
+          if [ "${{ inputs.sin_instalador }}" = "true" ]; then ARGS="--sin-instalador $ARGS"; fi
+          ./build-iso.sh $ARGS 2>&1 | tee /tmp/build.log
 
       # ---------------------------------------------------------------- 5 ---
       - name: Comprobar el resultado
