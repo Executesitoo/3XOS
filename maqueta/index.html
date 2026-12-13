@@ -342,6 +342,70 @@ body.oscuro .kate-cuerpo{background:#0f1420}
 .lanz-app .punto{width:5px;height:5px;border-radius:50%;background:#3162e5;opacity:0}
 .lanz-app.abierta .punto{opacity:1}
 
+
+/* ---------------- Konsole: terminal que responde ---------------- */
+.term{flex:1;min-height:0;overflow:auto;padding:12px 14px;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:12.5px;line-height:1.6;background:#0c101c;color:#d8e3f2;white-space:pre-wrap;word-break:break-word}
+.term .ok{color:#7ce3c8}
+.term .err{color:#ff8f9c}
+.term .aviso{color:#febc2e}
+.term .tenue{opacity:.6}
+.term-bienvenida{opacity:.75;margin-bottom:8px}
+.term-linea{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 12px;background:#0c101c}
+.term-ps{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5px;color:#7ce3c8;flex:none}
+#term-entrada{flex:1;border:0;outline:none;background:transparent;color:#d8e3f2;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5px}
+
+
+/* ---------------- apps que faltaban ---------------- */
+.galeria{flex:1;overflow:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start}
+.galeria .foto{border-radius:10px;overflow:hidden;cursor:pointer;background:rgba(127,127,127,.12);box-shadow:0 3px 10px rgba(10,16,40,.18)}
+.galeria .foto img{width:100%;height:110px;object-fit:cover;display:block}
+.galeria .foto span{display:block;padding:6px 8px;font-size:11px;opacity:.7}
+.galeria .foto:hover{outline:2px solid rgba(49,98,229,.5)}
+.musica{flex:1;display:flex;flex-direction:column;gap:14px;padding:22px 24px;align-items:center;justify-content:center}
+.musica .portada{width:120px;height:120px;border-radius:18px;background:linear-gradient(135deg,#ffbeec,#9b6be8);
+  display:grid;place-items:center;font-size:46px;box-shadow:0 12px 30px rgba(10,16,40,.3)}
+.musica .titulo{font-size:16px;font-weight:600;margin-top:4px}
+.musica .artista{font-size:12px;opacity:.6}
+.musica .controles{display:flex;gap:14px;align-items:center;margin-top:6px}
+.musica .controles button{width:42px;height:42px;border:0;border-radius:50%;cursor:pointer;font-size:16px;
+  background:rgba(49,98,229,.16);color:inherit}
+.musica .controles button:hover{background:rgba(49,98,229,.3)}
+.musica .barra{width:100%;max-width:380px;height:6px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden}
+.musica .barra i{display:block;height:100%;width:0;background:var(--azul);transition:width .3s linear}
+.musica .tiempo{font-size:11px;opacity:.6;display:flex;justify-content:space-between;width:100%;max-width:380px}
+.correo{flex:1;display:flex;min-height:0}
+.correo .lista{width:270px;flex:none;overflow:auto;box-shadow:inset -1px 0 0 var(--linea)}
+.correo .msg{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--linea);font-size:12px}
+.correo .msg:hover{background:rgba(127,127,127,.1)}
+.correo .msg.activo{background:rgba(49,98,229,.14)}
+.correo .msg .de{font-weight:600}
+.correo .msg .as{opacity:.75;margin-top:2px}
+.correo .msg.no-leido .de::after{content:" ●";color:#3162e5;font-size:9px}
+.correo .lector{flex:1;padding:16px 18px;overflow:auto;font-size:12.5px;line-height:1.55}
+.correo .lector h3{margin:0 0 4px;font-size:15px}
+.correo .lector .meta{font-size:11px;opacity:.6;margin-bottom:12px}
+.calendario{flex:1;display:flex;flex-direction:column;padding:16px 18px;gap:10px;min-height:0}
+.calendario .cab{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.calendario .cab button{width:28px;height:28px;border:0;border-radius:8px;cursor:pointer;background:rgba(127,127,127,.14);color:inherit}
+.calendario .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;text-align:center}
+.calendario .dias b{opacity:.55;font-weight:500;padding:3px 0}
+.calendario .celda{aspect-ratio:1.35;display:grid;place-items:center;border-radius:8px;font-size:12px;cursor:pointer;position:relative}
+.calendario .celda:hover{background:rgba(127,127,127,.14)}
+.calendario .celda.hoy{background:var(--azul);color:#fff;font-weight:600}
+.calendario .celda.fuera{opacity:.3}
+.calendario .celda .punto{position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.capturas{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px}
+.capturas .vista{flex:1;border-radius:12px;background:linear-gradient(135deg,#1b2a4a,#0e1626);display:grid;place-items:center;
+  color:#8fb0e8;font-size:12px;text-align:center;padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.capturas .fila{display:flex;gap:10px;align-items:center;font-size:12px}
+.capturas button{padding:7px 16px;border:0;border-radius:9px;cursor:pointer;font:inherit;font-size:12px;
+  background:rgba(49,98,229,.18);color:inherit}
+.capturas button:hover{background:rgba(49,98,229,.32)}
+.capturas .estado{opacity:.65}
+
+.tienda-nota{flex:none;padding:9px 16px;font-size:11px;opacity:.62;line-height:1.4;box-shadow:inset 0 1px 0 var(--linea)}
 </style>
 </head>
 <body>
@@ -491,7 +555,7 @@ body.oscuro .kate-cuerpo{background:#0f1420}
   </div>
 </div>
 
-<div class="ventana" id="ventana-terminal" style="left:calc(50% - 340px);top:calc(50% - 180px);width:min(680px,72vw);height:min(360px,50vh)">
+<div class="ventana" id="ventana-terminal" style="left:calc(50% - 360px);top:calc(50% - 200px);width:min(720px,76vw);height:min(420px,58vh)">
   <div class="barra-titulo">
     <div class="semaforo">
       <span class="cerrar" data-accion="cerrar" data-ventana="terminal"></span>
@@ -500,12 +564,10 @@ body.oscuro .kate-cuerpo{background:#0f1420}
     </div>
     <div class="titulo-ventana">Konsole — 3xos</div>
   </div>
-  <div style="flex:1;padding:14px 16px;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5px;line-height:1.6;background:#0c101c;color:#d8e3f2;overflow:auto">
-    <div>[liveuser@3xos ~]$ cristal.sh estado</div>
-    <div style="color:#7ce3c8">intensidad: 45 · efecto glass activo · blur nativo: desactivado</div>
-    <div>[liveuser@3xos ~]$ systemctl --user status plasmashell | head -3</div>
-    <div style="opacity:.8">● plasmashell.service — Plasma Workspace<br>&nbsp;&nbsp;Active: active (running)</div>
-    <div>[liveuser@3xos ~]$ <span id="cursor-term">▊</span></div>
+  <div class="term" id="term-salida"><div class="term-bienvenida">3XOS · Konsole — escribe <b>ayuda</b> para ver los comandos</div></div>
+  <div class="term-linea">
+    <span class="term-ps" id="term-ps">liveuser@3xos:~$</span>
+    <input id="term-entrada" spellcheck="false" autocomplete="off" placeholder="escribe un comando…">
   </div>
 </div>
 
@@ -528,6 +590,7 @@ body.oscuro .kate-cuerpo{background:#0f1420}
     </div>
   </div>
   <div class="contenido" id="lista-tienda"></div>
+  <div class="tienda-nota">Aquí están las apps que funcionan de verdad en la maqueta. LibreOffice, GIMP, Steam y OBS no aparecen porque no pueden ejecutarse dentro de un navegador.</div>
   <div class="tienda-pie"><span id="pie-tienda">—</span><span id="aviso-tienda"></span></div>
 </div>
 
@@ -582,6 +645,66 @@ body.oscuro .kate-cuerpo{background:#0f1420}
   </div>
   <div class="contenido" id="lista-apps"></div>
   <div class="tienda-pie"><span id="pie-apps">—</span><span></span></div>
+</div>
+
+<div class="ventana" id="ventana-imagenes" style="left:calc(50% - 340px);top:calc(50% - 240px);width:min(700px,76vw);height:min(480px,64vh)">
+  <div class="barra-titulo">
+    <div class="semaforo">
+      <span class="cerrar" data-accion="cerrar" data-ventana="imagenes"></span>
+      <span class="min" data-accion="minimizar" data-ventana="imagenes"></span>
+      <span class="max" data-accion="maximizar" data-ventana="imagenes"></span>
+    </div>
+    <div class="titulo-ventana">Imágenes</div>
+  </div>
+  <div class="galeria" id="galeria-imagenes"></div>
+</div>
+
+<div class="ventana" id="ventana-musica" style="left:calc(50% - 320px);top:calc(50% - 190px);width:min(660px,72vw);height:min(380px,54vh)">
+  <div class="barra-titulo">
+    <div class="semaforo">
+      <span class="cerrar" data-accion="cerrar" data-ventana="musica"></span>
+      <span class="min" data-accion="minimizar" data-ventana="musica"></span>
+      <span class="max" data-accion="maximizar" data-ventana="musica"></span>
+    </div>
+    <div class="titulo-ventana">Música</div>
+  </div>
+  <div class="musica" id="reproductor"></div>
+</div>
+
+<div class="ventana" id="ventana-correo" style="left:calc(50% - 380px);top:calc(50% - 230px);width:min(760px,78vw);height:min(460px,62vh)">
+  <div class="barra-titulo">
+    <div class="semaforo">
+      <span class="cerrar" data-accion="cerrar" data-ventana="correo"></span>
+      <span class="min" data-accion="minimizar" data-ventana="correo"></span>
+      <span class="max" data-accion="maximizar" data-ventana="correo"></span>
+    </div>
+    <div class="titulo-ventana">Correo</div>
+  </div>
+  <div class="correo" id="bandeja-correo"></div>
+</div>
+
+<div class="ventana" id="ventana-calendario" style="left:calc(50% - 350px);top:calc(50% - 240px);width:min(700px,74vw);height:min(480px,64vh)">
+  <div class="barra-titulo">
+    <div class="semaforo">
+      <span class="cerrar" data-accion="cerrar" data-ventana="calendario"></span>
+      <span class="min" data-accion="minimizar" data-ventana="calendario"></span>
+      <span class="max" data-accion="maximizar" data-ventana="calendario"></span>
+    </div>
+    <div class="titulo-ventana">Calendario</div>
+  </div>
+  <div class="calendario" id="calendario-mes"></div>
+</div>
+
+<div class="ventana" id="ventana-capturas" style="left:calc(50% - 300px);top:calc(50% - 220px);width:min(620px,70vw);height:min(440px,60vh)">
+  <div class="barra-titulo">
+    <div class="semaforo">
+      <span class="cerrar" data-accion="cerrar" data-ventana="capturas"></span>
+      <span class="min" data-accion="minimizar" data-ventana="capturas"></span>
+      <span class="max" data-accion="maximizar" data-ventana="capturas"></span>
+    </div>
+    <div class="titulo-ventana">Capturas de pantalla</div>
+  </div>
+  <div class="capturas" id="pantalla-capturas"></div>
 </div>
 
 <div class="ventana" id="ventana-acerca" style="left:calc(50% - 220px);top:calc(50% - 180px);width:440px;height:360px">
@@ -698,21 +821,22 @@ function aplicarIntensidad(v){
 /* ==================== TIENDA ==================== */
 // Catálogo real de 3XOS: lo que trae la ISO, lo que es del sistema y lo de ocio.
 const CATALOGO = [
-  {id:'explor',  n:'Explor',    d:'El navegador de 3XOS, con Google por defecto', i:'3xos-explor',        cat:'sistema', tam:'—', inst:true,  abrir:'explor'},
-  {id:'dolphin', n:'Archivos',  d:'Explorador de archivos con pestañas',           i:'3xos-dolphin',       cat:'sistema', tam:'12 MB', inst:true, abrir:'archivos'},
-  {id:'konsole', n:'Konsole',   d:'Terminal con pestañas y perfiles',              i:'3xos-konsole',       cat:'sistema', tam:'8 MB',  inst:true, abrir:'terminal'},
-  {id:'kate',    n:'Kate',      d:'Editor de texto con resaltado y sesiones',      i:'3xos-kate',          cat:'sistema', tam:'21 MB', inst:true, abrir:'kate'},
-  {id:'ajustes', n:'Ajustes',   d:'Configuración del sistema y del cristal',       i:'3xos-systemsettings',cat:'sistema', tam:'5 MB',  inst:true, abrir:'ajustes'},
-  {id:'gwenview',n:'Imágenes',  d:'Visor y organizador de fotos',                  i:'3xos-imagenes',      cat:'ocio',    tam:'14 MB', inst:true},
-  {id:'elisa',   n:'Música',    d:'Reproductor de música sencillo',                i:'3xos-musica',        cat:'ocio',    tam:'9 MB',  inst:true},
-  {id:'kmail',   n:'Correo',    d:'Cliente de correo de KDE',                      i:'3xos-correo',        cat:'ocio',    tam:'34 MB', inst:false},
-  {id:'korgan',  n:'Calendario',d:'Agenda y calendario',                           i:'3xos-calendario',    cat:'ocio',    tam:'18 MB', inst:false},
-  {id:'ark',     n:'Ark',       d:'Comprimir y descomprimir ZIP, 7z, tar',         i:'3xos-documento',     cat:'sistema', tam:'6 MB',  inst:true},
-  {id:'spect',   n:'Capturas',  d:'Capturas de pantalla y grabación',              i:'3xos-imagenes',      cat:'sistema', tam:'7 MB',  inst:true},
-  {id:'libre',   n:'LibreOffice',d:'Textos, hojas de cálculo y presentaciones',    i:'3xos-documento',     cat:'ocio',    tam:'420 MB',inst:false},
-  {id:'gimp',    n:'GIMP',      d:'Edición de imágenes por capas',                 i:'3xos-imagenes',      cat:'ocio',    tam:'180 MB',inst:false},
-  {id:'steam',   n:'Steam',     d:'Tienda y biblioteca de juegos',                 i:'3xos-discover',      cat:'ocio',    tam:'3 MB',  inst:false},
-  {id:'obs',     n:'OBS Studio',d:'Grabar y emitir la pantalla',                   i:'3xos-konsole',       cat:'ocio',    tam:'95 MB', inst:false},
+  {id:'explor',  n:'Explor',    d:'El navegador de 3XOS, con Google por defecto', i:'3xos-explor',        cat:'sistema', tam:'—',      inst:true,  abrir:'explor'},
+  {id:'dolphin', n:'Archivos',  d:'Explorador de archivos con pestañas',           i:'3xos-dolphin',       cat:'sistema', tam:'12 MB',  inst:true, abrir:'archivos'},
+  {id:'konsole', n:'Konsole',   d:'Terminal con comandos de verdad',               i:'3xos-konsole',       cat:'sistema', tam:'8 MB',   inst:true, abrir:'terminal'},
+  {id:'kate',    n:'Kate',      d:'Editor de texto con guardado',                  i:'3xos-kate',          cat:'sistema', tam:'21 MB',  inst:true, abrir:'kate'},
+  {id:'ajustes', n:'Ajustes',   d:'Configuración del sistema y del cristal',       i:'3xos-systemsettings',cat:'sistema', tam:'5 MB',   inst:true, abrir:'ajustes'},
+  {id:'apps',    n:'Apps',      d:'Todas las apps instaladas',                     i:'3xos-discover',      cat:'sistema', tam:'1 MB',   inst:true, abrir:'apps'},
+  {id:'gwenview',n:'Imágenes',  d:'Visor de fotos con descarga',                   i:'3xos-imagenes',      cat:'ocio',    tam:'14 MB',  inst:true, abrir:'imagenes'},
+  {id:'elisa',   n:'Música',    d:'Reproductor de música',                         i:'3xos-musica',        cat:'ocio',    tam:'9 MB',   inst:true, abrir:'musica'},
+  {id:'kmail',   n:'Correo',    d:'Cliente de correo',                             i:'3xos-correo',        cat:'ocio',    tam:'34 MB',  inst:true, abrir:'correo'},
+  {id:'korgan',  n:'Calendario',d:'Agenda y calendario real',                      i:'3xos-calendario',    cat:'ocio',    tam:'18 MB',  inst:true, abrir:'calendario'},
+  {id:'spect',   n:'Capturas',  d:'Capturas de pantalla y descarga PNG',           i:'3xos-imagenes',      cat:'sistema', tam:'7 MB',   inst:true, abrir:'capturas'},
+  {id:'ark',     n:'Ark',       d:'Comprimir y descomprimir (abre Archivos)',      i:'3xos-documento',     cat:'sistema', tam:'6 MB',   inst:true, abrir:'archivos'},
+  {id:'thunderbird',n:'Thunderbird',d:'Correo alternativo, por instalar',          i:'3xos-correo',        cat:'ocio',    tam:'62 MB',  inst:false, abrir:'correo'},
+  {id:'filelight',n:'Filelight',d:'Ver qué ocupa espacio en disco',                i:'3xos-documento',     cat:'sistema', tam:'4 MB',   inst:false, abrir:'archivos'},
+  {id:'kamoso',  n:'Kamoso',    d:'Cámara web y fotos',                            i:'3xos-imagenes',      cat:'ocio',    tam:'11 MB',  inst:false, abrir:'imagenes'},
+  {id:'ktorrent',n:'KTorrent',  d:'Descargas BitTorrent',                          i:'3xos-explor',        cat:'ocio',    tam:'7 MB',   inst:false, abrir:'explor'},
 ];
 let catTienda = 'todo';
 let filtroTienda = '';
@@ -955,7 +1079,7 @@ qsa('[data-menu]').forEach(el => {
 document.addEventListener('click', cerrarMenus);
 
 /* ==================== ventanas ==================== */
-const NOMBRES = {explor:'Explor', archivos:'Archivos', ajustes:'Ajustes', terminal:'Konsole', tienda:'Tienda', kate:'Kate', apps:'Apps', acerca:'3XOS'};
+const NOMBRES = {explor:'Explor', archivos:'Archivos', ajustes:'Ajustes', terminal:'Konsole', tienda:'Tienda', kate:'Kate', apps:'Apps', imagenes:'Imágenes', musica:'Música', correo:'Correo', calendario:'Calendario', capturas:'Capturas', acerca:'3XOS'};
 const APP_DE = {acerca:'explor'};           // qué icono del dock marca la ventana
 const estado = {};                          // id -> {maximizada, prev}
 let zTop = 20;
@@ -975,6 +1099,12 @@ function abrir(id){
   if (id === 'tienda' && typeof pintarTienda === 'function') pintarTienda();
   if (id === 'archivos' && typeof pintarArchivos === 'function') pintarArchivos();
   if (id === 'apps' && typeof pintarApps === 'function') pintarApps();
+  if (id === 'imagenes') pintarImagenes();
+  if (id === 'musica') pintarMusica();
+  if (id === 'correo') pintarCorreo();
+  if (id === 'calendario') pintarCalendario();
+  if (id === 'capturas') pintarCapturas();
+  if (id === 'terminal') termPS();
   if (id === 'kate') { if (typeof refrescarListaKate === 'function') refrescarListaKate(); if (typeof actualizarKate === 'function') actualizarKate(); }
   if (id === 'ajustes' && typeof pintarAjustes === 'function') pintarAjustes(leer('3xos-ajustes-sec') || 'apariencia');
   pintarIndicadores();
@@ -1244,6 +1374,10 @@ function fsRuta(partes){ // devuelve el objeto carpeta o null
   for (const p of partes){ if (!n || typeof n[p] !== 'object' || n[p] === null) return null; n = n[p]; }
   return n;
 }
+function fsExiste(partes){  // archivo o carpeta
+  const n = fsRuta(partes);
+  return n !== null && n !== undefined;
+}
 function fsLeer(partes){
   const carpeta = fsRuta(partes.slice(0, -1));
   const f = carpeta && carpeta[partes[partes.length - 1]];
@@ -1506,8 +1640,8 @@ function abrirApp(id){
   if (!a) return;
   if (a.abrir){ abrir(a.abrir); pintarApps(); }
   else {
-    // apps del catálogo que aún no tienen ventana propia en la maqueta
-    $('pie-apps').textContent = a.n + ' está instalada pero aún no tiene ventana en la maqueta';
+    $('pie-apps').textContent = a.n + ' aún no tiene ventana en la maqueta · ábrela desde la Tienda';
+    abrir('tienda');
   }
 }
 
@@ -1525,6 +1659,376 @@ $('lista-apps').addEventListener('click', ev => {
   if (el) abrirApp(el.dataset.app);
 });
 pintarApps();
+
+
+/* ==================== KONSOLE: terminal que responde ==================== */
+const USUARIO_TERM = () => leer('3xos-usuario') || 'liveuser';
+let cwdTerm = '~';
+
+function termEscribir(txt, clase){
+  const sal = $('term-salida');
+  if (!sal) return;
+  const d = document.createElement('div');
+  if (clase) d.className = clase;
+  d.textContent = txt;
+  sal.appendChild(d);
+  sal.scrollTop = sal.scrollHeight;
+}
+
+function termPS(){
+  const p = $('term-ps');
+  if (p) p.textContent = USUARIO_TERM() + '@3xos:' + cwdTerm + '$';
+}
+
+const AYUDA_TERM = [
+  'Comandos disponibles:',
+  '  ayuda              esta lista',
+  '  ls [carpeta]       listar archivos',
+  '  cat <archivo>      ver un archivo',
+  '  touch <archivo>    crear un archivo vacío',
+  '  echo <texto>       escribir texto (echo hola > archivo.txt)',
+  '  rm <archivo>       mandar a la papelera',
+  '  cd <carpeta>       cambiar de carpeta',
+  '  pwd                dónde estás',
+  '  kate [archivo]     abrir el editor',
+  '  abrir <app>        abrir explor, archivos, ajustes, tienda, apps, kate',
+  '  apps               listar apps instaladas',
+  '  cristal [0-100]    ver o cambiar la intensidad del cristal',
+  '  tema claro|oscuro  cambiar el tema',
+  '  neofetch           información de 3XOS',
+  '  uname -a           versión del kernel',
+  '  clear              limpiar la pantalla',
+  '  salir              cerrar el terminal',
+];
+
+function rutaDe(cwd){
+  return cwd === '~' ? ['Inicio'] : ['Inicio'].concat(cwd.replace(/^~\//, '').split('/').filter(Boolean));
+}
+
+function termComando(orden){
+  const partes = orden.trim().split(/\s+/);
+  const cmd = (partes[0] || '').toLowerCase();
+  const args = partes.slice(1);
+
+  switch (cmd){
+    case '':
+      break;
+    case 'ayuda': case 'help':
+      AYUDA_TERM.forEach(l => termEscribir(l));
+      break;
+    case 'clear': case 'limpiar':
+      $('term-salida').innerHTML = '';
+      break;
+    case 'pwd':
+      termEscribir('/home/' + USUARIO_TERM() + (cwdTerm === '~' ? '' : cwdTerm.slice(1)));
+      break;
+    case 'ls': case 'dir': {
+      const r = args[0] ? rutaDe(args[0]) : rutaDe(cwdTerm);
+      const items = fsListar(r);
+      if (!items.length){ termEscribir('(carpeta vacía)', 'tenue'); break; }
+      items.forEach(i => termEscribir((i.carpeta ? '[dir] ' : '      ') + i.nombre, i.carpeta ? 'ok' : ''));
+      break;
+    }
+    case 'cat': {
+      if (!args[0]){ termEscribir('cat: falta el archivo', 'err'); break; }
+      const t = fsLeer(rutaDe(cwdTerm).concat(args[0].split('/')));
+      if (t === null){ termEscribir('cat: ' + args[0] + ': no existe', 'err'); break; }
+      t.split('\n').forEach(l => termEscribir(l));
+      break;
+    }
+    case 'touch': {
+      if (!args[0]){ termEscribir('touch: falta el archivo', 'err'); break; }
+      fsEscribir(rutaDe(cwdTerm).concat(args[0]), '');
+      termEscribir('creado ' + args[0], 'ok');
+      pintarArchivos();
+      break;
+    }
+    case 'echo': {
+      const txt = orden.replace(/^echo\s+/i, '');
+      const m = txt.match(/^(.*?)\s*>\s*(\S+)$/);
+      if (m){
+        const nombre = m[2].replace(/^~\//, '');
+        fsEscribir(rutaDe(cwdTerm).concat(nombre.split('/')), m[1].replace(/^["']|["']$/g, ''));
+        termEscribir('escrito en ' + m[2], 'ok');
+        pintarArchivos();
+      } else termEscribir(txt.replace(/^["']|["']$/g, ''));
+      break;
+    }
+    case 'rm': {
+      if (!args[0]){ termEscribir('rm: falta el archivo', 'err'); break; }
+      const ok = fsBorrar(rutaDe(cwdTerm).concat(args[0].split('/')));
+      termEscribir(ok ? 'enviado a la papelera: ' + args[0] : 'rm: ' + args[0] + ': no existe', ok ? 'ok' : 'err');
+      pintarArchivos();
+      break;
+    }
+    case 'cd': {
+      const d = args[0] || '~';
+      if (d === '~' || d === '/'){ cwdTerm = '~'; }
+      else if (d === '..'){
+        const p = cwdTerm.split('/');
+        p.pop();
+        cwdTerm = p.length <= 1 ? '~' : p.join('/');
+      } else {
+        const r = rutaDe(cwdTerm).concat(d.split('/'));
+        if (!fsExiste(r) || typeof fsRuta(r) !== 'object'){ termEscribir('cd: ' + d + ': no es una carpeta', 'err'); break; }
+        cwdTerm = '~/' + r.slice(1).join('/');
+      }
+      termPS();
+      break;
+    }
+    case 'kate':
+      if (args[0]) abrirEnKate(rutaDe(cwdTerm).concat(args[0].split('/')));
+      else { abrir('kate'); }
+      termEscribir('abriendo Kate…', 'ok');
+      break;
+    case 'abrir': case 'open': {
+      const app = (args[0] || '').toLowerCase();
+      if (['explor','archivos','ajustes','tienda','apps','kate','acerca'].includes(app)){
+        abrir(app); termEscribir('abriendo ' + app + '…', 'ok');
+      } else termEscribir('abrir: app desconocida: ' + (args[0] || '(nada)'), 'err');
+      break;
+    }
+    case 'apps':
+      appsInstaladas().forEach(a => termEscribir(a.n.padEnd(14) + a.d, 'ok'));
+      termEscribir('(' + appsInstaladas().length + ' instaladas)', 'tenue');
+      break;
+    case 'cristal': {
+      if (args[0] && /^\d+$/.test(args[0])){
+        aplicarIntensidad(Number(args[0]));
+        termEscribir('intensidad de cristal: ' + args[0], 'ok');
+      } else {
+        termEscribir('intensidad de cristal: ' + (leer('3xos-cristal') || 45) + '  (cristal 0-100)', 'ok');
+      }
+      break;
+    }
+    case 'tema': {
+      if (args[0] === 'oscuro'){ aplicarTema(true); termEscribir('tema oscuro', 'ok'); }
+      else if (args[0] === 'claro'){ aplicarTema(false); termEscribir('tema claro', 'ok'); }
+      else termEscribir('tema claro|oscuro', 'aviso');
+      break;
+    }
+    case 'neofetch':
+      termEscribir(USUARIO_TERM() + '@3xos', 'ok');
+      termEscribir('----------');
+      termEscribir('SO:      3XOS 1.0 «Liquid Glass» (Arch Linux)');
+      termEscribir('Escritorio: KDE Plasma 6 · Wayland');
+      termEscribir('KWin:    6.8 con efecto glass');
+      termEscribir('Tema:    ' + (document.body.classList.contains('oscuro') ? 'oscuro' : 'claro') + ' · cristal ' + (leer('3xos-cristal') || 45));
+      termEscribir('Apps:    ' + appsInstaladas().length + ' instaladas');
+      termEscribir('Navegador: Explor (Google)');
+      break;
+    case 'uname':
+      termEscribir('Linux 3xos 6.12.4-arch1-1 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux');
+      break;
+    case 'whoami':
+      termEscribir(USUARIO_TERM());
+      break;
+    case 'date': case 'fecha':
+      termEscribir(new Date().toLocaleString('es-ES'));
+      break;
+    case 'salir': case 'exit':
+      termEscribir('cerrando sesión…', 'tenue');
+      cerrar('terminal');
+      break;
+    case 'sudo':
+      termEscribir('liveuser no está en el archivo sudoers. (Es una maqueta, no hay root.)', 'err');
+      break;
+    default:
+      termEscribir('bash: ' + partes[0] + ': no se encuentra el comando', 'err');
+      termEscribir('prueba con «ayuda»', 'tenue');
+  }
+}
+
+$('term-entrada').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const orden = e.target.value;
+  e.target.value = '';
+  termEscribir(USUARIO_TERM() + '@3xos:' + cwdTerm + '$ ' + orden, 'tenue');
+  try { termComando(orden); } catch(err){ termEscribir('error: ' + err.message, 'err'); }
+  const sal = $('term-salida');
+  if (sal) sal.scrollTop = sal.scrollHeight;
+});
+termPS();
+
+
+/* ==================== IMÁGENES ==================== */
+const FOTOS = [
+  {n: 'fondo-nuevo.jpg', t: 'Fondo de 3XOS', u: 'recursos/escritorio/fondo-nuevo.jpg'},
+  {n: 'fondo.png', t: 'Fondo clásico', u: 'recursos/escritorio/fondo.png'},
+  {n: 'logo.png', t: 'Logo 3XOS', u: 'recursos/escritorio/logo.png'},
+];
+function pintarImagenes(){
+  const g = $('galeria-imagenes');
+  if (!g) return;
+  g.innerHTML = FOTOS.map((f, i) =>
+    '<div class="foto" data-i="' + i + '"><img src="' + f.u + '" alt=""><span>' + f.t + '</span></div>').join('')
+    + '<div class="vacio" style="grid-column:1/-1">Las fotos de 3XOS. Haz clic para verlas a tamaño completo.</div>';
+}
+$('galeria-imagenes').addEventListener('click', ev => {
+  const f = ev.target.closest('.foto');
+  if (!f) return;
+  const foto = FOTOS[Number(f.dataset.i)];
+  window.open(foto.u, '_blank', 'noopener');
+});
+
+/* ==================== MÚSICA ==================== */
+const PISTAS = [
+  {t: 'Arranque de 3XOS', a: 'Sonidos del sistema', d: 4},
+  {t: 'Cristal', a: 'Sonidos del sistema', d: 3},
+  {t: 'Cierre de sesión', a: 'Sonidos del sistema', d: 3},
+];
+let pista = 0, sonando = false, progreso = 0, timerMusica = null;
+
+function pintarMusica(){
+  const r = $('reproductor');
+  if (!r) return;
+  const p = PISTAS[pista];
+  r.innerHTML = '<div class="portada">♪</div>'
+    + '<div class="titulo">' + p.t + '</div><div class="artista">' + p.a + '</div>'
+    + '<div class="barra"><i style="width:' + (progreso / p.d * 100) + '%"></i></div>'
+    + '<div class="tiempo"><span>' + progreso + ' s</span><span>' + p.d + ' s</span></div>'
+    + '<div class="controles">'
+    + '<button data-mus="prev">⏮</button>'
+    + '<button data-mus="play">' + (sonando ? '⏸' : '▶') + '</button>'
+    + '<button data-mus="next">⏭</button></div>'
+    + '<div class="artista" style="margin-top:10px">' + PISTAS.length + ' pistas · sonidos propios de 3XOS</div>';
+}
+
+function tocarMusica(){
+  clearInterval(timerMusica);
+  if (!sonando) return;
+  timerMusica = setInterval(() => {
+    progreso++;
+    const p = PISTAS[pista];
+    if (progreso >= p.d){ progreso = 0; pista = (pista + 1) % PISTAS.length; }
+    pintarMusica();
+  }, 1000);
+}
+
+$('reproductor').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  const q = b.dataset.mus;
+  if (q === 'play'){ sonando = !sonando; tocarMusica(); }
+  if (q === 'next'){ pista = (pista + 1) % PISTAS.length; progreso = 0; }
+  if (q === 'prev'){ pista = (pista - 1 + PISTAS.length) % PISTAS.length; progreso = 0; }
+  pintarMusica();
+});
+
+/* ==================== CORREO ==================== */
+const CORREOS = [
+  {de: 'Equipo 3XOS', as: 'Bienvenido a 3XOS', fecha: 'hoy, 09:12', leido: false,
+   cuerpo: 'Hola:\n\nYa estás dentro de 3XOS, el escritorio con cristal de verdad.\n\nLo que funciona en esta maqueta:\n· Explor, con Google por defecto\n· Kate, el editor (guarda tus archivos)\n· Archivos, la Tienda, Ajustes y el terminal\n\nPrueba el buscador con Ctrl+Espacio.\n\n— El equipo de 3XOS'},
+  {de: 'EXPLOR', as: 'Tu navegador por defecto', fecha: 'hoy, 08:40', leido: false,
+   cuerpo: 'EXPLOR es el navegador de 3XOS y busca en Google por defecto.\n\nEscribe una dirección en la barra de Explor o pulsa una de las tarjetas de la página de inicio.\n\nCódigo: github.com/Executesitoo/EXPLOR'},
+  {de: 'Plasma', as: 'Cómo va el cristal', fecha: 'ayer, 19:05', leido: true,
+   cuerpo: 'El efecto de cristal se aplica con cristal.sh, que ajusta refracción, borde, rim, desenfoque y saturación en KWin.\n\nPuedes cambiar la intensidad desde Ajustes → Cristal, o desde el terminal con: cristal 45'},
+  {de: 'VirtualBox', as: 'Probar la ISO', fecha: 'ayer, 17:22', leido: true,
+   cuerpo: 'Para probar la ISO:\n\nsudo ./build-iso.sh\n./scripts/probar-en-virtualbox.sh --arrancar\n\nSi la pantalla sale negra, relanza con --sin-3d (modo ligero).'},
+];
+function pintarCorreo(){
+  const b = $('bandeja-correo');
+  if (!b) return;
+  b.innerHTML = '<div class="lista">' + CORREOS.map((c, i) =>
+      '<div class="msg ' + (c.leido ? '' : 'no-leido') + ' ' + (i === 0 ? 'activo' : '') + '" data-i="' + i + '">'
+      + '<div class="de">' + c.de + '</div><div class="as">' + c.as + '</div>'
+      + '<div class="as" style="font-size:10.5px;opacity:.5">' + c.fecha + '</div></div>').join('')
+    + '</div><div class="lector" id="lector-correo"></div>';
+  abrirCorreo(0);
+}
+function abrirCorreo(i){
+  const c = CORREOS[i];
+  CORREOS[i].leido = true;
+  const l = $('lector-correo');
+  if (l) l.innerHTML = '<h3>' + c.as + '</h3><div class="meta">De: ' + c.de + ' · ' + c.fecha + '</div>'
+    + c.cuerpo.split('\n').map(x => '<div>' + (x || '&nbsp;') + '</div>').join('');
+  qsa('#bandeja-correo .msg').forEach((m, k) => {
+    m.classList.toggle('activo', k === i);
+    if (k === i) m.classList.remove('no-leido');
+  });
+}
+$('bandeja-correo').addEventListener('click', ev => {
+  const m = ev.target.closest('.msg');
+  if (m) abrirCorreo(Number(m.dataset.i));
+});
+
+/* ==================== CALENDARIO ==================== */
+let mesCal = new Date();
+const DIAS_SEM = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+function pintarCalendario(){
+  const c = $('calendario-mes');
+  if (!c) return;
+  const y = mesCal.getFullYear(), m = mesCal.getMonth();
+  const primero = new Date(y, m, 1);
+  const dias = new Date(y, m + 1, 0).getDate();
+  let hueco = (primero.getDay() + 6) % 7;   // lunes = 0
+  const hoy = new Date();
+  let celdas = '';
+  for (let i = 0; i < hueco; i++) celdas += '<div class="celda fuera"></div>';
+  for (let d = 1; d <= dias; d++){
+    const esHoy = d === hoy.getDate() && m === hoy.getMonth() && y === hoy.getFullYear();
+    celdas += '<div class="celda ' + (esHoy ? 'hoy' : '') + '">' + d + (esHoy ? '<span class="punto"></span>' : '') + '</div>';
+  }
+  c.innerHTML = '<div class="cab"><button data-cal="prev">‹</button>'
+    + MESES[m].charAt(0).toUpperCase() + MESES[m].slice(1) + ' ' + y
+    + '<button data-cal="next">›</button>'
+    + '<span style="margin-left:auto;font-size:11px;font-weight:400;opacity:.6">Hoy: ' + hoy.getDate() + ' de ' + MESES[hoy.getMonth()] + '</span></div>'
+    + '<div class="dias">' + DIAS_SEM.map(d => '<b>' + d + '</b>').join('') + celdas + '</div>'
+    + '<div style="font-size:11px;opacity:.55">El calendario de esta maqueta es real: sale del reloj de tu ordenador.</div>';
+}
+$('calendario-mes').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  mesCal = new Date(mesCal.getFullYear(), mesCal.getMonth() + (b.dataset.cal === 'next' ? 1 : -1), 1);
+  pintarCalendario();
+});
+
+/* ==================== CAPTURAS ==================== */
+function pintarCapturas(){
+  const c = $('pantalla-capturas');
+  if (!c) return;
+  c.innerHTML = '<div class="vista" id="vista-captura">Aquí aparecerá la captura.<br>Pulsa «Capturar escritorio».</div>'
+    + '<div class="fila"><button data-cap="tomar">Capturar escritorio</button>'
+    + '<button data-cap="descargar">Descargar PNG</button>'
+    + '<span class="estado" id="estado-captura">Sin capturas</span></div>';
+}
+let ultimaCaptura = null;
+
+$('pantalla-capturas').addEventListener('click', async ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  const est = $('estado-captura');
+  if (b.dataset.cap === 'tomar'){
+    if (est) est.textContent = 'Pidiendo permiso…';
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({video: true, audio: false});
+      const track = stream.getVideoTracks()[0];
+      const video = document.createElement('video');
+      video.srcObject = stream;
+      await video.play();
+      await new Promise(r => setTimeout(r, 300));
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      track.stop();
+      ultimaCaptura = canvas.toDataURL('image/png');
+      const v = $('vista-captura');
+      if (v) v.innerHTML = '<img src="' + ultimaCaptura + '" style="max-width:100%;max-height:100%;border-radius:8px">';
+      if (est) est.textContent = 'Captura lista (' + canvas.width + '×' + canvas.height + ')';
+    } catch(e){
+      if (est) est.textContent = 'El navegador no dio permiso para capturar la pantalla';
+    }
+  }
+  if (b.dataset.cap === 'descargar'){
+    if (!ultimaCaptura){ if (est) est.textContent = 'Primero haz una captura'; return; }
+    const a = document.createElement('a');
+    a.href = ultimaCaptura; a.download = '3xos-captura.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    if (est) est.textContent = 'Descargando 3xos-captura.png';
+  }
+});
 
 /* ==================== buscador ==================== */
 const INDICE_BUSCADOR = [
