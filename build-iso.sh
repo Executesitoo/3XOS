@@ -12,7 +12,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-OUT="$ROOT/iso"
+OUT="$SALIDA"
 WORK="${3XOS_WORK:-/var/tmp/3xos-work}"
 PROFILE="$ROOT/perfil-iso"
 
@@ -22,9 +22,24 @@ die() { printf '\033[1;31m[3XOS:ERROR]\033[0m %s\n' "$*" >&2; exit 1; }
 [[ $EUID -eq 0 ]] || die "Necesita root: sudo ./build-iso.sh"
 command -v mkarchiso >/dev/null || die "Falta archiso. Instálalo con: pacman -S --needed archiso"
 
+# Opciones de CI (GitHub Actions corre como root dentro de un contenedor):
+#   --sin-instalador   no compila Calamares (ISO de prueba, 1 GB menos)
+#   --salida DIR       dónde dejar la ISO (por defecto ./iso)
+SIN_INSTALADOR="${3XOS_SIN_INSTALADOR:-0}"
+SALIDA="$ROOT/iso"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --sin-instalador) SIN_INSTALADOR=1; shift ;;
+    --salida) SALIDA="$2"; shift 2 ;;
+    --salida=*) SALIDA="${1#*=}"; shift ;;
+    --comprobar-paquetes) COMPROBAR=1; shift ;;
+    *) shift ;;
+  esac
+done
+
 # --- 0b. Comprobar que los paquetes existen (rápido y evita fallar al final) -
 #   sudo ./build-iso.sh --comprobar-paquetes
-if [[ "${1:-}" == "--comprobar-paquetes" ]]; then
+if [[ "${COMPROBAR:-0}" == "1" ]]; then
   faltan=0
   for p in $(sed -n "/^# --- Escritorio 3XOS ---/,/^PKGS$/p" "$0" \
              | grep -E '^[a-z0-9][a-z0-9._+-]*$'); do
@@ -48,7 +63,7 @@ cat > "$PROFILE/profiledef.sh" <<'PROFILEDEF'
 # shellcheck disable=SC2034
 iso_name="3xos"
 iso_label="3XOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
-iso_publisher="3XOS <https://3xos.local>"
+iso_publisher="3XOS <https://github.com/Executesitoo/3XOS>"
 iso_application="3XOS Live — Liquid Glass"
 iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)"
 install_dir="arch"
@@ -80,7 +95,8 @@ plasma-meta
 plasma-wayland-protocols
 kdeplasma-addons
 sddm
-plymouth
+# plymouth no está en los repos oficiales de Arch (solo en AUR): se deja
+# fuera para que mkarchiso no falle. El logo de arranque queda pendiente.
 dolphin
 konsole
 kate
@@ -167,15 +183,6 @@ install -d "$AI"/usr/local/bin
 
 # Nombre de máquina y bienvenida
 echo 3xos > "$AI/etc/hostname"
-cat > "$AI/etc/os-release" <<'OSR'
-NAME="3XOS"
-PRETTY_NAME="3XOS (Arch Linux)"
-ID=3xos
-ID_LIKE=arch
-ANSI_COLOR="1;34"
-HOME_URL="https://3xos.local"
-LOGO=3xos
-OSR
 
 # --- 5. Tema, fondo, iconos, splash y barra (los aporta este repo) ---------
 msg "Copiando tema Liquid Glass, fondos, iconos y widgets"
@@ -198,7 +205,10 @@ ATAJO
 
 # --- 6. Logo de arranque (Plymouth) y de inicio de sesión (SDDM) -----------
 msg "Configurando Plymouth (logo 3XOS) y SDDM"
-"$ROOT/scripts/instalar-plymouth.sh" --destino "$AI"
+# Plymouth no está en los repos oficiales: si el script falla, se sigue.
+# La ISO arranca igual (systemd-boot con el splash por defecto).
+"$ROOT/scripts/instalar-plymouth.sh" --destino "$AI" || \
+  msg "AVISO: tema de Plymouth omitido (falta el paquete plymouth, está en AUR)"
 cat > "$AI/etc/sddm.conf.d/10-3xos.conf" <<'SDDM'
 [Theme]
 Current=3xos
@@ -275,26 +285,73 @@ chmod 644 "$AI/usr/share/3xos/3xos-primer-arranque.desktop"
 # --- 8. Instalador gráfico (Calamares, con la marca de 3XOS) ---------------
 # Calamares no está en los repos de Arch: el script lo compila desde AUR la
 # primera vez (y lo cachea en .cache/). Con -1 se salta y se deja un aviso.
-if [[ "${3XOS_SIN_INSTALADOR:-0}" == "1" ]]; then
+if [[ "$SIN_INSTALADOR" == "1" ]]; then
   msg "AVISO: 3XOS_SIN_INSTALADOR=1, la ISO saldrá sin instalador gráfico"
 else
   msg "Instalador gráfico: Calamares con la marca de 3XOS"
   "$ROOT/scripts/instalar-instalador.sh" --destino "$AI"
 fi
 
-# Plymouth también en el sistema instalable, no sólo en el live
-install -d "$AI/etc/mkinitcpio.conf.d"
-cat > "$AI/etc/mkinitcpio.conf.d/3xos-plymouth.conf" <<'MKINIT'
-# 3XOS: tema de arranque propio
-HOOKS=(base udev plymouth autodetect microcode modconf kms keyboard keymap consolefont block filesystems fsck)
-MKINIT
+# NOTA: el hook de Plymouth se omite a propósito. plymouth no está en los
+# repos oficiales de Arch y un HOOKS con "plymouth" sin el paquete instalado
+# rompe la construcción del initramfs. El logo de arranque propio (SDDM y
+# splash de Plasma) sí va; el de Plymouth queda pendiente.
 
 # --- 9. Limpieza de la caché de pacman dentro del perfil -------------------
 rm -f "$AI/etc/pacman.d/mirrorlist" 2>/dev/null || true
 
+# --- 9a. Efecto de cristal de KWin (compilado desde pkgs/) ---------------
+# kwin-effects-glass no está en los repos de Arch: lo compilamos aquí con el
+# PKGBUILD del repo y lo metemos en el live. Si falla, la ISO sale igual,
+# sólo que con desenfoque nativo en vez de cristal con refracción.
+msg "Compilando el efecto de cristal (kwin-effects-glass)"
+if [[ -d "$ROOT/pkgs/kwin-effects-glass" ]]; then
+  GLASSWORK="$WORK/glass"
+  rm -rf "$GLASSWORK"; mkdir -p "$GLASSWORK"
+  cp -a "$ROOT/pkgs/kwin-effects-glass/." "$GLASSWORK/"
+  # makepkg no corre como root: se usa un usuario sin privilegios
+  if ! id -u builder >/dev/null 2>&1; then
+    useradd -m -s /bin/bash builder
+  fi
+  chown -R builder:builder "$GLASSWORK"
+  if ( cd "$GLASSWORK" && sudo -u builder makepkg -s --noconfirm --needed ); then
+    PKGGLASS=$(ls -1 "$GLASSWORK"/kwin-effects-glass-*.pkg.tar.zst 2>/dev/null | head -1 || true)
+    if [[ -n "$PKGGLASS" ]]; then
+      msg "Cristal compilado: $(basename "$PKGGLASS") — se extrae dentro del live"
+      # Se extrae directamente en el airootfs: así el plugin está en la ISO
+      # desde el primer arranque, sin instalar nada en caliente.
+      mkdir -p "$WORK/glass-extraido"
+      bsdtar -xf "$PKGGLASS" -C "$WORK/glass-extraido"
+      if [[ -d "$WORK/glass-extraido/usr" ]]; then
+        cp -a "$WORK/glass-extraido/usr/." "$AI/usr/"
+        msg "Plugin de cristal dentro del live ✔"
+      else
+        msg "AVISO: el paquete del cristal no traía /usr"
+      fi
+    fi
+  else
+    msg "AVISO: no se pudo compilar el cristal; la ISO usará desenfoque nativo"
+  fi
+else
+  msg "AVISO: falta pkgs/kwin-effects-glass; la ISO usará desenfoque nativo"
+fi
+
+# --- 9b. os-release de 3XOS (va al final: mkarchiso escribe el suyo) ------
+cat > "$AI/etc/os-release" <<'OSR'
+NAME="3XOS"
+PRETTY_NAME="3XOS (Arch Linux)"
+ID=3xos
+ID_LIKE=arch
+ANSI_COLOR="1;34"
+HOME_URL="https://github.com/Executesitoo/3XOS"
+LOGO=3xos
+OSR
+
 # --- 10. Construcción ------------------------------------------------------
 msg "Construyendo la ISO (esto tarda entre 10 y 25 min)..."
 mkdir -p "$OUT"
+msg "Trabajo en $WORK · salida en $OUT"
+df -h "$OUT" 2>/dev/null | tail -1 || true
 mkarchiso -v -w "$WORK" -o "$OUT" "$PROFILE"
 
 msg "Hecho. ISO(s) en: $OUT"
