@@ -1,0 +1,17 @@
+# Construcción de la ISO
+iso/
+work/
+perfil-iso/
+.cache/
+out/
+
+# Archivos del sistema
+*.iso
+*.zip
+*.part
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Registros
+*.log

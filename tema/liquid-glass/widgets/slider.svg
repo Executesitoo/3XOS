@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 3XOS · slider: riel de cristal + tirador blanco con rim -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="30" viewBox="0 0 64 30">
+  <defs>
+    <linearGradient id="sl-track" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <rect id="center" x="0" y="10" width="64" height="10" rx="5" ry="5" fill="url(#sl-track)"/>
+  <g id="slider">
+    <circle cx="16" cy="15" r="9" fill="#ffffff"/>
+    <circle cx="16" cy="15" r="9" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1"/>
+  </g>
+</svg>

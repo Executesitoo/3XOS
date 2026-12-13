@@ -1,0 +1,6 @@
+[Daemon]
+Autolock=false
+LockOnStart=false
+
+[Greeter]
+Theme=org.3xos.liquidglass

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 3XOS · botón de cristal (9 trozos: márgenes 6px) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="btn-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#eef2fa" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect id="center" x="6" y="6" width="36" height="36" rx="6" ry="6" fill="url(#btn-fill)"/>
+  <g id="hint-stroke">
+    <rect x="6.5" y="6.5" width="35" height="35" rx="5.5" ry="5.5" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
+  </g>
+</svg>

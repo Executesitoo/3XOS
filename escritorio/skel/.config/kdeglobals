@@ -1,0 +1,36 @@
+[KDE]
+AnimationDurationFactor=0.6
+SingleClick=false
+ScrollbarButtonsSingle=none
+ScrollbarButtonsDoubleTop=none
+ScrollbarButtonsDoubleBottom=none
+ScrollbarButtonsDoubleLeft=none
+ScrollbarButtonsDoubleRight=none
+ScrollbarSingleClick=false
+contrast=4
+LookAndFeelPackage=org.3xos.liquidglass
+widgetStyle=Breeze
+
+[General]
+ColorScheme=3XOS
+Name=3XOS
+font=Inter,10,-1,5,50,0,0,0,0,0
+fixed=JetBrains Mono,9,-1,5,50,0,0,0,0,0
+menuFont=Inter,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=Inter,8,-1,5,50,0,0,0,0,0
+toolBarFont=Inter,10,-1,5,50,0,0,0,0,0
+activeFont=Inter,10,-1,5,75,0,0,0,0,0
+XftAntialias=true
+XftHintStyle=hintslight
+XftSubPixel=rgb
+
+[Icons]
+Theme=3xos
+Animated=false
+
+[WM]
+activeFont=Inter,10,-1,5,75,0,0,0,0,0
+
+[Toolbar style]
+ToolButtonStyle=IconOnly
+ToolButtonStyle=IconOnly

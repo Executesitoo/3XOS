@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# 3XOS — aplica barra + dock + fondo en el Plasma en marcha.
+# Uso: ./aplicar-layout [ruta-al-layout.js]
+set -euo pipefail
+LAYOUT="${1:-/usr/share/3xos/layout.js}"
+[[ -r "$LAYOUT" ]] || { echo "No encuentro $LAYOUT" >&2; exit 1; }
+qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$(cat "$LAYOUT")"
+echo "3XOS: layout aplicado desde $LAYOUT"

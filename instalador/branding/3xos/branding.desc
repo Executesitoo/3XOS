@@ -1,0 +1,56 @@
+# 3XOS · marca del instalador (Calamares 3.4)
+#
+# Claves verificadas contra src/branding/default/branding.desc de Calamares
+# 3.4.2. Las imágenes las genera scripts/instalar-instalador.sh a partir del
+# logo de 3XOS y la paleta de la marca.
+---
+componentName: 3xos
+
+# El logo de bienvenida se agranda con una animación suave
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+
+windowExpanding: normal
+windowSize: 980px, 640px
+windowPlacement: center
+
+# Barra lateral con los pasos y navegación tipo widget (el look moderno)
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         3XOS
+    shortProductName:    3XOS
+    version:             1.0 «Liquid Glass»
+    shortVersion:        1.0
+    versionedName:       3XOS 1.0 «Liquid Glass»
+    shortVersionedName:  3XOS 1.0
+    bootloaderEntryName: 3XOS
+    productUrl:          https://3xos.local
+    supportUrl:          https://3xos.local/ayuda
+    knownIssuesUrl:      https://3xos.local/problemas
+    releaseNotesUrl:     https://3xos.local/novedades
+
+images:
+    productIcon:      "icono.png"
+    productLogo:      "logo.png"
+    productWallpaper: "fondo.png"
+    productWelcome:   "bienvenida.png"
+
+# Paleta de la marca: azul #3162E5, menta #3DD6B1, ámbar #FEBE3D
+style:
+   SidebarBackground:        "#0E1626"
+   SidebarText:              "#EDF1F2"
+   SidebarTextCurrent:       "#0E1626"
+   SidebarBackgroundCurrent: "#3DD6B1"
+   TooltipBackground:        "#0E1626"
+
+# Diapositivas de la página de progreso (QML propio, sin imágenes de nadie)
+slideshow: "show.qml"
+slideshowAPI: 2
+
+# Nada de subir informes a ningún servidor
+uploadServer:
+    type: "fiche"
+    url: ""
+    sizeLimit: -1

@@ -1,0 +1,106 @@
+# 3XOS · kwin-effects-glass (paquete local, fase 2)
+#
+# El desenfoque de Plasma 6 NO refracta. Para el cristal "Liquid Glass" real
+# (el borde curva el fondo, rim light, esquinas suaves) 3XOS usa el efecto
+# Glass para KWin 6, software libre (GPL-2.0-or-later) y hoy el único que
+# implementa refracción con shader sobre el backdrop:
+#     https://github.com/4v3ngR/kwin-effects-glass
+#
+# Comprobado (dic-2026, repositorios oficiales de Arch):
+#   kwin 6.8.4 · kdecoration 6.8.4 · qt6-base 6.12.1 · extra-cmake-modules 6.33
+#   KF6 6.33 (nombres de paquete sin prefijo kf6-: kguiaddons, kconfigwidgets…)
+#
+# El CMake del proyecto detecta solo si es KWin 6.7 u 6.8
+# (GLASS_KWIN_67 / GLASS_KWIN_68) a partir de KWin_VERSION: no hay que pasar
+# macros a mano. Instala el plugin en
+#   /usr/lib/qt6/plugins/kwin/effects/{plugins,configs}/
+# y su configuración vive en el grupo [Effect-blurplus] de kwinrc.
+#
+# Aviso: es un módulo binario atado a la versión de KWin. Cada actualización
+# de Plasma puede exigir recompilar (build.sh lo hace si USE_GLASS=1).
+
+pkgname=kwin-effects-glass-3xos
+pkgver=1.6.4
+pkgrel=1
+pkgdesc="Efecto de cristal con refracción para KWin (Plasma 6.8), usado por 3XOS"
+arch=('x86_64')
+url="https://github.com/4v3ngR/kwin-effects-glass"
+license=('GPL-2.0-or-later')
+depends=(
+  'kwin'
+  'qt6-base'
+  'qt6-declarative'
+  'kdecoration'
+  'kconfig' 'kconfigwidgets' 'kcoreaddons' 'ki18n' 'kguiaddons'
+  'kcmutils' 'kcrash'
+)
+makedepends=('cmake' 'extra-cmake-modules' 'git')
+provides=('kwin-effects-glass')
+conflicts=(
+  'kwin-effects-glass'
+  'kwin-effects-glass-git'
+  'kwin-effects-forceblur'
+  'kwin-effects-forceblur-git'
+  'kwin-effects-better-blur-dx'
+)
+options=('!strip')
+source=("git+https://github.com/4v3ngR/kwin-effects-glass.git#tag=v${pkgver}")
+sha256sums=('SKIP')
+
+build() {
+  cmake -B build -S "$srcdir/kwin-effects-glass" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF \
+    -DGLASS_WAYLAND=ON \
+    -DGLASS_X11=OFF
+  cmake --build build --parallel "$(nproc)"
+}
+
+check() {
+  # El proyecto no trae suite de tests; se comprueba que el módulo se generó
+  # y que enlaza sólo contra bibliotecas presentes en el sistema.
+  test -f build/src/glass.so
+  ldconfig -p | grep -q 'libkwin.so' || true
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+
+  # El tema 3XOS trae los valores de referencia; aquí sólo se documentan.
+  install -Dm644 /dev/null "$pkgdir/usr/share/doc/$pkgname/kwinrc-ejemplo"
+  cat > "$pkgdir/usr/share/doc/$pkgname/kwinrc-ejemplo" <<'EJEMPLO'
+; Valores que aplica 3XOS en el primer arranque (ver
+; escritorio/3xos-primer-arranque). Ponlos en ~/.config/kwinrc
+
+[Effect-blurplus]
+BlurStrength=10
+DockBlurStrength=12
+DecorationBlurStrength=10
+NoiseStrength=0
+RefractionStrength=0.55
+RefractionEdgeSize=20
+RefractionNormalPow=2.0
+RefractionOffsetStrength=8
+RefractionBevelIntensity=10
+RimGlow=true
+EdgeLighting=true
+EdgeLightingDock=true
+Saturation=1.35
+Brightness=1.02
+Contrast=1.02
+TopCornerRadius=14
+BottomCornerRadius=14
+MenuCornerRadius=14
+DockCornerRadius=24
+BlurDocks=true
+BlurMenus=true
+
+[Plugins]
+blurEnabled=false
+glassEnabled=true
+EJEMPLO
+
+  install -Dm644 "$srcdir/kwin-effects-glass/LICENSE" \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

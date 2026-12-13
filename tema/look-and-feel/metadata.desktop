@@ -1,0 +1,27 @@
+[Global Theme]
+Name=3XOS
+Comment=Liquid Glass para 3XOS (basado en Plasma 6)
+X-KDE-PluginInfo-Author=3XOS
+X-KDE-PluginInfo-Name=org.3xos.liquidglass
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPL-2.0+
+X-KDE-PluginInfo-Website=https://3xos.local
+
+[Desktop]
+ColorScheme=3XOS
+ColorSchemeDark=3XOSDark
+PlasmaTheme=3xos-liquid-glass
+Layout=contents/layout.js
+SplashScreen=org.3xos.liquidglass
+
+[Cursor]
+CursorTheme=breeze_cursors
+
+[Icons]
+IconTheme=3xos
+
+[KDE]
+widgetStyle=Breeze
+
+[Wallpaper]
+Image=3xos-fondo.png

@@ -1,0 +1,33 @@
+[Sound Theme]
+Name=3XOS
+Comment=Sonidos de 3XOS (sintetizados, originales)
+Inherits=freedesktop
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo
+Directories=.
+
+[notificacion]
+Name=Notificación
+
+[mensaje]
+Name=Mensaje
+
+[error]
+Name=Error
+
+[inicio-sesion]
+Name=Inicio de sesión
+
+[cierre-sesion]
+Name=Cierre de sesión
+
+[conectar]
+Name=Conectar
+
+[desconectar]
+Name=Desconectar
+
+[clic]
+Name=Clic de interfaz

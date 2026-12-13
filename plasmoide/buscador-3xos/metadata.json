@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "3XOS" }],
+    "Category": "Application Launchers",
+    "Description": "Buscador de 3XOS: lanza apps, archivos, ajustes y cálculos desde el teclado",
+    "Description[es]": "Buscador de 3XOS: lanza apps, archivos, ajustes y cálculos desde el teclado",
+    "Icon": "system-search",
+    "Id": "org.3xos.spotlight",
+    "License": "GPL-2.0-or-later",
+    "Name": "Buscador 3XOS",
+    "Name[es]": "Buscador 3XOS",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPackageStructure": "Plasma/Applet"
+}

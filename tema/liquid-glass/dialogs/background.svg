@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 3XOS · fondo de diálogos/popups: cristal más denso con rim -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="dlg-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.80"/>
+      <stop offset="1" stop-color="#f2f5fb" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="dlg-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect id="center" x="8" y="8" width="48" height="48" rx="8" ry="8" fill="url(#dlg-fill)"/>
+  <g id="hint-stroke">
+    <rect x="8.5" y="8.5" width="47" height="47" rx="7.5" ry="7.5" fill="none" stroke="url(#dlg-rim)" stroke-width="1"/>
+  </g>
+</svg>

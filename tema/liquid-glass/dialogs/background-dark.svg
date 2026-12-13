@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 3XOS · fondo de diálogos OSCURO -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="dlg-fill-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#222634" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#14161f" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="dlg-rim-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.60"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect id="center" x="8" y="8" width="48" height="48" rx="8" ry="8" fill="url(#dlg-fill-dark)"/>
+  <g id="hint-stroke">
+    <rect x="8.5" y="8.5" width="47" height="47" rx="7.5" ry="7.5" fill="none" stroke="url(#dlg-rim-dark)" stroke-width="1"/>
+  </g>
+</svg>

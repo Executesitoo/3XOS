@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "3XOS" }],
+    "Category": "System Information",
+    "Description": "Centro de control de 3XOS: cristal, Wi-Fi, Bluetooth, modo, no molestar y volumen",
+    "Description[es]": "Centro de control de 3XOS: cristal, Wi-Fi, Bluetooth, modo, no molestar y volumen",
+    "Icon": "3xos-systemsettings",
+    "Id": "org.3xos.controlcenter",
+    "License": "GPL-2.0-or-later",
+    "Name": "Centro de control 3XOS",
+    "Name[es]": "Centro de control 3XOS",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPackageStructure": "Plasma/Applet"
+}

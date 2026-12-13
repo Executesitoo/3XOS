@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  3XOS · Liquid Glass — fondo de panel (barra superior + dock)
+  Márgenes: top 6 / left 6 / right 6 / bottom 6  ->  radio efectivo 6px
+  Los bordes de 1px (hint-stroke) se dibujan con blanco a ~45% para dar
+  el "rim light" del cristal. El relleno es translúcido: KWin hace el
+  desenfoque detrás y, si el efecto de refracción está instalado, la
+  refracción.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="glass-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="glass-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <!-- relleno -->
+  <rect id="center" x="6" y="6" width="52" height="52" rx="6" ry="6" fill="url(#glass-fill)"/>
+  <g id="hint-stroke">
+    <rect x="6.5" y="6.5" width="51" height="51" rx="5.5" ry="5.5" fill="none" stroke="url(#glass-rim)" stroke-width="1"/>
+  </g>
+</svg>

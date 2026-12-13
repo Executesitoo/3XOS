@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "3XOS" }],
+    "Category": "Windows and Tasks",
+    "Description": "Dock de 3XOS con ampliación al pasar el ratón, indicadores de app abierta y cristal",
+    "Description[es]": "Dock de 3XOS con ampliación al pasar el ratón, indicadores de app abierta y cristal",
+    "Icon": "3xos-dock",
+    "Id": "org.3xos.dock",
+    "License": "GPL-2.0-or-later",
+    "Name": "Dock 3XOS",
+    "Name[es]": "Dock 3XOS",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPackageStructure": "Plasma/Applet"
+}

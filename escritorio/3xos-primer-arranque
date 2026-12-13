@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+# 3XOS — primera configuración al entrar en la sesión live.
+# Espera a que plasmashell esté listo, aplica la barra/dock una sola vez y
+# activa el desenfoque de KWin. Si no hay composición 3D, deja el modo sólido.
+set -uo pipefail
+
+MARCA="$HOME/.config/3xos-escritorio-listo"
+[[ -e "$MARCA" ]] && exit 0
+
+# 1. Esperar a que plasmashell responda (máx. 60 s)
+for i in $(seq 1 60); do
+    if qdbus6 org.kde.plasmashell /PlasmaShell >/dev/null 2>&1; then break; fi
+    sleep 1
+done
+
+# 2. Detectar si hay composición con aceleración 3D (OpenGL).
+#    En VirtualBox sin 3D el compositor cae a software o se desactiva.
+GL="desconocido"
+if command -v glxinfo >/dev/null 2>&1; then
+    if glxinfo -B 2>/dev/null | grep -qi "OpenGL renderer.*llvmpipe"; then GL="software"; else GL="hardware"; fi
+elif [ -e /dev/dri/renderD128 ]; then
+    GL="hardware"
+else
+    GL="software"
+fi
+
+# 3. Aplicar el layout
+if qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+        "$(cat /usr/share/3xos/layout.js)" >/dev/null 2>&1; then
+    :
+else
+    echo "3XOS: no se pudo aplicar el layout; se reintentará en el próximo inicio" >&2
+    exit 1
+fi
+
+# 4. Cristal (fase 2): delegado en cristal.sh, que aplica el perfil completo
+#    (blur, refracción, rim, esquinas, tinte y relleno de paneles) y avisa si
+#    el efecto Glass no está instalado.
+if [ -x /usr/share/3xos/cristal.sh ]; then
+    /usr/share/3xos/cristal.sh aplicar 45 || true
+else
+    kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true || true
+    kwriteconfig6 --file kwinrc --group Effect-blur --key blurStrength 12 || true
+    kwriteconfig6 --file kwinrc --group Effect-blur --key noiseStrength 3 || true
+    qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+fi
+
+# 5. Modo ligero si no hay aceleración (opacidad sólida, sin sombras grandes)
+if [ "$GL" = "software" ]; then
+    kwriteconfig6 --file kwinrc --group Compositing --key Enabled false || true
+    kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0 || true
+    echo "3XOS: sin aceleración 3D -> modo ligero activado"
+fi
+
+touch "$MARCA"

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=3XOS
+Comment=Arranque de 3XOS
+X-KDE-PluginInfo-Author=3XOS
+X-KDE-PluginInfo-Name=org.3xos.liquidglass
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPL-2.0+
+X-KDE-PluginInfo-Website=https://3xos.local
+
+[KSplash]
+Theme=3xos
+Engine=QML
