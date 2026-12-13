@@ -1,0 +1,145 @@
+# 3XOS · construcción de la ISO en GitHub Actions
+#
+# Compila la ISO dentro de un contenedor Arch Linux oficial y la publica como
+# release. GitHub no puede arrancar la ISO (no hay virtualización con KVM en
+# los runners), así que esto la FABRICA, no la prueba.
+#
+# Cómo lanzarlo: Actions → «Construir ISO de 3XOS» → Run workflow.
+name: Construir ISO de 3XOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      sin_instalador:
+        description: 'ISO rápida (sin Calamares, ~1 GB menos)'
+        type: boolean
+        default: false
+      publicar_release:
+        description: 'Publicar la ISO como release v1.0-iso'
+        type: boolean
+        default: true
+  push:
+    tags:
+      - 'iso-*'
+
+permissions:
+  contents: write
+
+jobs:
+  iso:
+    name: mkarchiso (Arch Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    container:
+      image: archlinux:latest
+      options: --privileged
+    steps:
+      # ---------------------------------------------------------------- 1 ---
+      - name: Preparar el contenedor
+        run: |
+          echo "::group::paquetes base"
+          pacman -Syu --noconfirm --needed archlinux-keyring
+          pacman -S --noconfirm --needed \
+            base-devel archiso git python python-pillow sudo zstd squashfs-tools \
+            libisoburn dosfstools mtools pacman-contrib
+          echo "::endgroup::"
+          mkarchiso -v 2>&1 | head -3 || true
+
+      # ---------------------------------------------------------------- 2 ---
+      - name: Traer el código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # ---------------------------------------------------------------- 3 ---
+      - name: Comprobar los paquetes antes de construir
+        run: |
+          ./build-iso.sh --comprobar-paquetes || true
+
+      # ---------------------------------------------------------------- 4 ---
+      - name: Construir la ISO
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.sin_instalador }}" = "true" ]; then EXTRA="--sin-instalador"; fi
+          ./build-iso.sh $EXTRA --salida /tmp/iso 2>&1 | tee /tmp/build.log
+
+      # ---------------------------------------------------------------- 5 ---
+      - name: Comprobar el resultado
+        run: |
+          ls -lh /tmp/iso/
+          ISO=$(ls -1 /tmp/iso/*.iso | head -1)
+          echo "ISO=$ISO" >> "$GITHUB_ENV"
+          sha256sum "$ISO" | tee /tmp/iso/SHA256SUMS
+          # una ISO de Plasma con Calamares pesa más de 1 GB: si pesa menos de
+          # 300 MB, algo falló y no hay que publicarla como buena
+          TAM=$(stat -c%s "$ISO")
+          if [ "$TAM" -lt 300000000 ]; then
+            echo "::error::La ISO pesa $TAM bytes: demasiado poco, la construcción falló."
+            exit 1
+          fi
+
+      # ---------------------------------------------------------------- 6 ---
+      - name: Guardar la ISO como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3xos-iso
+          path: /tmp/iso/*.iso
+          retention-days: 14
+          compression-level: 0
+
+      # ---------------------------------------------------------------- 7 ---
+      - name: Publicar el release
+        if: ${{ inputs.publicar_release || startsWith(github.ref, 'refs/tags/iso-') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0-iso"
+          # partir la ISO si pasa de 1900 MB (límite de GitHub: 2 GB)
+          TAM=$(stat -c%s "$ISO")
+          if [ "$TAM" -gt 1992294400 ]; then
+            echo "ISO grande ($TAM bytes): se parte en trozos de 1900 MB"
+            split -b 1900m "$ISO" "$ISO.part-"
+            ADJUNTOS=$(ls -1 "$ISO".part-*)
+            NOTA="La ISO va partida. Al descargarla: \`cat 3xos*.iso.part-* > 3xos.iso\`"
+          else
+            ADJUNTOS="$ISO"
+            NOTA="ISO completa en un solo archivo."
+          fi
+          cat > /tmp/notas.md <<EOF
+          ## 3XOS 1.0 «Liquid Glass» — ISO
+
+          Construida automáticamente en Arch Linux (GitHub Actions) a partir del
+          commit \`${GITHUB_SHA}\`.
+
+          $NOTA
+
+          ### Arrancar
+          - **VirtualBox / VMware**: crea una máquina Arch Linux 64-bit, 4 GB de RAM,
+            25 GB de disco y arranca la ISO. Si la pantalla sale negra, desactiva la
+            aceleración 3D (modo ligero).
+          - **PC real**: grábalo con \`dd\` o Ventoy. Arranca en UEFI o BIOS.
+
+          ### Aviso honesto
+          Esta ISO se compila pero **no se ha arrancado**: GitHub no puede ejecutar
+          máquinas virtuales con aceleración. El primer arranque real está por
+          comprobar; si falla, el registro de la construcción está en el paso
+          «Construir la ISO».
+
+          SHA-256 en \`SHA256SUMS\`.
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $ADJUNTOS /tmp/iso/SHA256SUMS --clobber
+          else
+            gh release create "$TAG" $ADJUNTOS /tmp/iso/SHA256SUMS \
+              --title "3XOS 1.0 «Liquid Glass» — ISO" \
+              --notes-file /tmp/notas.md
+          fi
+
+      # ---------------------------------------------------------------- 8 ---
+      - name: Guardar el registro si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-construccion
+          path: /tmp/build.log
+          retention-days: 7
