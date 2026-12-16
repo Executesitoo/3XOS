@@ -18,7 +18,10 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 AI=""
-CACHE="${3XOS_CACHE:-$ROOT/.cache}"
+CACHE="$ROOT/.cache"
+set +u
+if [ -n "$3XOS_CACHE" ]; then CACHE="$3XOS_CACHE"; fi
+set -u
 SIN_COMPILAR=0
 
 msg()  { printf '\033[1;36m[3xos-instalador]\033[0m %s\n' "$*"; }
