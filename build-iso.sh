@@ -14,7 +14,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 OUT=""
 WORK="/var/tmp/3xos-work"
-if [ -n "${3XOS_WORK-}" ]; then WORK="$3XOS_WORK"; fi
+set +u
+if [ -n "$3XOS_WORK" ]; then WORK="$3XOS_WORK"; fi
+set -u
 PROFILE="$ROOT/perfil-iso"
 
 msg() { printf '\033[1;34m[3XOS]\033[0m %s\n' "$*"; }
@@ -28,14 +30,16 @@ command -v mkarchiso >/dev/null || die "Falta archiso. Instálalo con: pacman -S
 #   --salida DIR       dónde dejar la ISO (por defecto ./iso)
 COMPROBAR="0"
 SIN_INSTALADOR="0"
-if [ -n "${3XOS_SIN_INSTALADOR-}" ]; then SIN_INSTALADOR="$3XOS_SIN_INSTALADOR"; fi
+set +u
+if [ -n "$3XOS_SIN_INSTALADOR" ]; then SIN_INSTALADOR="$3XOS_SIN_INSTALADOR"; fi
+set -u
 SALIDA="$ROOT/iso"
 OUT="$SALIDA"
 while [ $# -gt 0 ]; do
   case "$1" in
     --sin-instalador) SIN_INSTALADOR=1; shift ;;
     --salida) SALIDA="$2"; shift 2 ;;
-    --salida=*) SALIDA="${1#*=}"; shift ;;
+    --salida=*) SALIDA=$(echo "$1" | cut -d= -f2-); shift ;;
     --comprobar-paquetes) COMPROBAR=1; shift ;;
     *) shift ;;
   esac
