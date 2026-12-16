@@ -29,7 +29,9 @@ msg() { printf '\033[1;34m[3XOS:fase2]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[3XOS:fase2:ERROR]\033[0m %s\n' "$*" >&2; exit 1; }
 
 [[ $EUID -eq 0 ]] || die "Necesita root: sudo ./scripts/instalar-en-sistema.sh"
-USUARIO="${SUDO_USER:-}"
+set +u
+USUARIO="$SUDO_USER"
+set -u
 [[ -n "$USUARIO" && "$USUARIO" != "root" ]] || die "Ejecútalo desde tu sesión con sudo (no como root directo)"
 
 # --- 0. comprobaciones de versión -----------------------------------------
