@@ -41,7 +41,7 @@ done
 
 # Atajo global Meta+Espacio para el buscador. Se escribe en la sesión del
 # usuario que invoca el script (no en la de root).
-if [[ $EUID -ne 0 && -n "${XDG_CURRENT_DESKTOP:-}" ]]; then
+if [[ $EUID -ne 0 && -n "$XDG_CURRENT_DESKTOP" ]]; then
     echo "== atajo Meta+Espacio -> Buscador 3XOS"
     kwriteconfig6 --file kglobalshortcutsrc \
         --group "3xos-buscador.desktop" --key "_launch" "Meta+Space,none,Buscador 3XOS"
